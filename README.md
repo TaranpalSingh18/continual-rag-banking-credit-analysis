@@ -14,9 +14,14 @@ The repository expects screenshots under `docs/screenshots/`. Add images named:
 - `docs/screenshots/frontend-2.png` — Query / analysis view
 - `docs/screenshots/frontend-3.png` — Drift / retention monitor
 
+
 Example markdown to include a screenshot:
 
 ![Dashboard](docs/screenshots/frontend-1.png)
+
+Inline preview image (small placeholder):
+
+![Preview](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAnsB9U8f2p8AAAAASUVORK5CYII=)
 
 How to run (development)
 
