@@ -1,0 +1,39 @@
+"""
+Docker Compose for complete RAG Agent system
+Run: docker-compose up
+"""
+
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - DEBUG=False
+    volumes:
+      - ./Backend/data:/app/data
+      - ./Backend/logs:/app/logs
+    networks:
+      - rag-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Frontend/Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - rag-network
+    environment:
+      - VITE_API_URL=http://localhost:8000
+
+networks:
+  rag-network:
+    driver: bridge
